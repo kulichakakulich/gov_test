@@ -1,0 +1,31 @@
+{
+  "name": "zakupki-rss-service",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:config && esbuild zakupki-*.service.ts --bundle --platform=node --format=esm --target=es2022 --outfile=dist/zakupki-rss.service.mjs --external:moleculer --external:@moleculer/lab --external:@moleculer-lab/agent --external:@js-temporal/polyfill --external:rss-parser --external:cheerio --external:iconv-lite --external:undici --external:ioredis --external:sequelize --external:sqlite3",
+    "build:config": "esbuild ./moleculer.config.ts --sourcemap --bundle --platform=node --packages=external --external:@moleculer/lab --format=esm --outfile=./dist/moleculer.config.mjs",
+    "start": "moleculer-runner-esm --config ./dist/moleculer.config.mjs ./dist/**.service.mjs"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "^0.5.1",
+    "@moleculer/lab": "^0.6.5",
+    "cbor-x": "^1.6.0",
+    "cheerio": "1.0.0-rc.12",
+    "dotenv": "^16.5.0",
+    "iconv-lite": "^0.6.3",
+    "ioredis": "^5.6.1",
+    "moleculer": "0.14.34",
+    "moleculer-web": "^0.10.8",
+    "nats": "^2.29.3",
+    "rss-parser": "^3.13.0",
+    "sequelize": "^6.37.7",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
+    "sqlite3": "^5.1.7",
+    "undici": "^6.21.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}
